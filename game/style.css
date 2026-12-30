@@ -7,7 +7,7 @@ body {
   justify-content: center;
   font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
 }
-#stage { width: min(100vw, calc(100vh * 16 / 9)); }
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
 canvas {
   display: block;
   width: 100%;
@@ -18,10 +18,38 @@ canvas {
   user-select: none;
   touch-action: none;
 }
+canvas:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+/* Clickable help / sound / pause, kept clear of the sheet itself. */
+#controls {
+  position: absolute;
+  right: 1.1%;
+  bottom: 4.6%;
+  display: flex;
+  gap: 6px;
+}
+#controls button {
+  font: 800 13px "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #dbeafe;
+  background: rgba(8, 22, 40, .88);
+  border: 1.5px solid rgba(148, 184, 220, .55);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#controls button:hover { border-color: #fbbf24; color: #fff7ed; }
+#controls button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+#controls button[aria-pressed="true"] { background: #92400e; color: #fff7ed; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
 #hint {
   color: #9db8d6;
   font-size: 13px;
   text-align: center;
   padding: 8px 4px 2px;
   letter-spacing: .02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  #controls button { transition: none; }
 }

@@ -90,4 +90,27 @@ export class RinkAudio {
   click() {
     this.chime([660]);
   }
+
+  // A short rink-side cheer: filtered noise swelling and fading.
+  cheer(big = false) {
+    if (!this.ctx || this.muted) return;
+    const t = this.ctx.currentTime;
+    const len = this.ctx.sampleRate * 1.2;
+    const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(900, t);
+    filter.frequency.linearRampToValueAtTime(1400, t + 0.25);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(big ? 0.2 : 0.11, t + 0.18);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+    src.connect(filter).connect(g).connect(this.master);
+    src.start(t);
+    src.stop(t + 1.2);
+  }
 }

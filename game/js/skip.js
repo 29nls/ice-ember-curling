@@ -23,15 +23,23 @@ export function scoreEnd(stones) {
   return { team, points: counting.length, counting };
 }
 
+// Difficulty scales the skip's human-sized error: a rookie wobbles,
+// a champion barely does. Club (1) is the original, balanced error.
+export const DIFFICULTIES = [
+  { id: 'rookie', label: 'ROOKIE', errorScale: 1.9, blurb: 'Frost is learning' },
+  { id: 'club', label: 'CLUB', errorScale: 1.0, blurb: 'a fair fight' },
+  { id: 'champion', label: 'CHAMPION', errorScale: 0.45, blurb: 'Frost rarely misses' },
+];
+
 // Plan one AI throw: returns {angle, speed, curl, call} from the hack.
-export function planAiThrow(stones, aiTeam, stonesLeft, rng) {
+export function planAiThrow(stones, aiTeam, stonesLeft, rng, errorScale = 1) {
   const live = stones.filter((s) => s.live);
   const mine = live.filter((s) => s.team === aiTeam);
   const theirs = live
     .filter((s) => s.team !== aiTeam)
     .sort((a, b) => distanceToButton(a) - distanceToButton(b));
   const shot = countingTeam(stones);
-  const jitter = (amount) => (rng() * 2 - 1) * amount;
+  const jitter = (amount) => (rng() * 2 - 1) * amount * errorScale;
 
   let target = { x: HOUSE.x, y: HOUSE.y };
   let weight = 1.0; // 1 = draw weight to the target

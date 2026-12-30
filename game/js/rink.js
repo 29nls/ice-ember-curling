@@ -34,3 +34,12 @@ export function outOfPlay(stone) {
 export function drawSpeed(distance) {
   return Math.sqrt(2 * FRICTION * Math.max(distance, 1));
 }
+
+// Charge-meter power 0..1 -> release speed: soft guard weight at the
+// bottom, a firm take-out at the top. Shared by the throw itself and by
+// the aim preview, so the predicted rest spot matches the real stone.
+export function powerToSpeed(power) {
+  const minSpeed = drawSpeed(430);
+  const maxSpeed = drawSpeed(1010) * 1.16;
+  return minSpeed + (maxSpeed - minSpeed) * Math.pow(power, 0.92);
+}

@@ -8,8 +8,15 @@
 </head>
 <body>
 <main id="stage">
-  <canvas id="rink" width="1280" height="720" aria-label="Ice and Ember Curling game"></canvas>
-  <div id="hint">Mouse aims &middot; hold mouse or Space to charge, release to throw &middot; Q/E set curl &middot; sweep with fast mouse moves or hold Shift &middot; H help &middot; M sound &middot; R restart</div>
+  <canvas id="rink" width="1280" height="720" tabindex="0" role="img"
+    aria-label="Ice and Ember Curling game. Aim with the mouse, hold to charge weight, release to throw, sweep while the stone slides. Press H for help."></canvas>
+  <nav id="controls" aria-label="Game controls">
+    <button id="btn-help" type="button" aria-label="Help (H)">? Help</button>
+    <button id="btn-sound" type="button" aria-label="Toggle sound (M)">♪ Sound</button>
+    <button id="btn-pause" type="button" aria-label="Pause or resume (P)">❚❚ Pause</button>
+  </nav>
+  <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <div id="hint">Mouse aims &middot; hold mouse or Space to charge, release to throw &middot; Q/E set curl &middot; sweep with fast mouse moves or hold Shift &middot; P pause &middot; H help &middot; M sound &middot; R restart</div>
 </main>
 <script type="module" src="js/main.js"></script>
 </body>

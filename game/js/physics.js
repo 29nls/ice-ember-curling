@@ -75,7 +75,8 @@ function collide(stones, onClack) {
       a.spin *= 0.6;
       a.resting = speedOf(a) <= STOP_SPEED;
       b.resting = speedOf(b) <= STOP_SPEED;
-      if (onClack) onClack(Math.min(1, Math.abs(rel) / 260));
+      // Report impact strength and spot so the renderer can burst ice chips.
+      if (onClack) onClack(Math.min(1, Math.abs(rel) / 260), (a.x + b.x) / 2, (a.y + b.y) / 2);
     }
   }
 }
