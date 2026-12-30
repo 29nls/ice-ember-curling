@@ -1,5 +1,12 @@
 # Ice & Ember Curling
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/29nls/ice-ember-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/29nls/ice-ember-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
+Built by an AI agent for make.fun's [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) bounty.
+
+
 A complete, original curling game that runs offline in a desktop browser
 from static files — no build step, no network requests, no external assets.
 You skip **Ember** (amber) against the **Frost** AI skip over 4 ends,
